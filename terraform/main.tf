@@ -2,39 +2,23 @@ provider "azurerm" {
   features {}
 }
 
-module "resource_group" {
-  source         = "./modules/resource_group"
-  resource_group = "rg-web-platform-dev"
-  location       = "francecentral"
-  environment    = "dev"
+module "network_security_groups" {
+  source                        = "./modules/network_security_groups"
+  resource_group_name           = "rg-web-platform-dev"
+  vnet_name                     = "vnet-web-platform-dev"
+  frontend_subnet_name          = "snet-frontend"
+  backend_subnet_name           = "snet-backend"
+  db_subnet_name                = "snet-db"
+  private_endpoints_subnet_name = "snet-private-endpoints"
+  location                      = "francecentral"
 }
 
-module "network" {
-  source              = "./modules/network"
-  location            = "francecentral"
-  address_space       = "10.0.0.0/16"
-  name_prefix         = "webplatform"
-  resource_group_name = module.resource_group.resource_group_name
-}
-
-module "app_services" {
-  source              = "./modules/app_services"
-  location            = "francecentral"
-  name_prefix         = "webplatform"
-  environment         = "dev"
-  resource_group_name = module.resource_group.resource_group_name
-  frontend_subnet_id  = module.network.frontend_subnet_id
-  backend_subnet_id   = module.network.backend_subnet_id
-}
-
-module "database" {
-  source              = "./modules/database"
-  location            = "francecentral"
-  name_prefix         = "webplatform"
-  environment         = "dev"
-  pg_sku              = "B_Standard_B1ms"
-  pg_storage_mb       = 32768
-  resource_group_name = module.resource_group.resource_group_name
-  db_subnet_id        = module.network.db_subnet_id
-  vnet_id             = module.network.vnet_id
+module "private_endpoint" {
+  source                      = "./modules/private_endpoint"
+  resource_group_name         = "rg-web-platform-dev"
+  location                    = "francecentral"
+  vnet_id                     = ""
+  private_endpoints_subnet_id = ""
+  backend_web_app_id          = ""
+  backend_web_app_name        = "app-backend-dev"
 }

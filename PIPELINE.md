@@ -1,4 +1,4 @@
-# Deployment workflow — web-platform-dev
+# Deployment workflow — web-platform-dev-security
 
 `.github/workflows/tikner-deploy.yml` deploys the Terraform in `terraform/` to the **dev** environment from the `develop` branch. On a pull request it only runs the jobs that do not touch the cloud.
 
