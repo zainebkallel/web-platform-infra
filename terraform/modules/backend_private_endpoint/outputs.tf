@@ -1,5 +1,5 @@
 output "private_endpoint_id" {
-  description = "The resource ID of the backend App Service private endpoint."
+  description = "The resource ID of the backend App Service private endpoint (pe-app-backend-dev)."
   value       = azurerm_private_endpoint.backend.id
 }
 
@@ -24,11 +24,11 @@ output "private_dns_zone_name" {
 }
 
 output "private_dns_zone_link_id" {
-  description = "The resource ID of the VNet link that connects the private DNS zone to the VNet."
+  description = "The resource ID of the VNet link connecting the private DNS zone to the VNet."
   value       = azurerm_private_dns_zone_virtual_network_link.app.id
 }
 
 output "private_dns_a_record_fqdn" {
-  description = "The fully qualified domain name of the DNS A record registered for the backend App Service."
+  description = "The fully qualified domain name of the explicit DNS A record registered for the backend App Service."
   value       = azurerm_private_dns_a_record.backend.fqdn
 }
